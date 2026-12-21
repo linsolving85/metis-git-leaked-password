@@ -1,0 +1,28 @@
+# 推 v 開頭的 tag（例如 v1.0.0）就會建兩個映像檔：<repo>-admin（網站）與 <repo>-laptop（Linux 主機）
+name: build-image
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [admin, laptop]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}-${{ matrix.target }}"
+          TAG="${GITHUB_REF_NAME}"
+          docker build -f ${{ matrix.target }}/Dockerfile -t "$IMAGE:$TAG" -t "$IMAGE:latest" .
+          docker push "$IMAGE:$TAG"
+          docker push "$IMAGE:latest"
