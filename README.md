@@ -12,8 +12,8 @@ METIS 關卡：**Git 10｜密碼推上去了**
 
 | 目標 | 映像 |
 |---|---|
-| 開發電腦（Linux 主機） | `ghcr.io/<你的GitHub帳號>/metis-git-leaked-password-laptop:v1.0.0` |
-| 金鑰管理後台（網站） | `ghcr.io/<你的GitHub帳號>/metis-git-leaked-password-admin:v1.0.0` |
+| 開發電腦（Linux 主機） | `ghcr.io/linsolving85/metis-git-leaked-password-laptop:v1.0.0` |
+| 金鑰管理後台（網站） | `ghcr.io/linsolving85/metis-git-leaked-password-admin:v1.0.0` |
 
 **兩個套件都要到 GitHub → Packages 設成 Public。**
 
